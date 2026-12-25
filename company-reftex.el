@@ -187,7 +187,9 @@ Group number 1 should be the prefix itself."
       (* (seq "[" (* (not (any "]"))) "]"))
       "{"
       (* (seq (* (not (any "},"))) ","))
-      (group (* (not (any "},")))))
+      ;; Keep the separator's whitespace out of Company's replacement range.
+      (* (any " \t\n\r"))
+      (group (? (not (any "}, \t\n\r")) (* (not (any "},"))))))
   "Regular expression to use when lookng for the citation prefix.
 Group number 1 should be the prefix itself."
   :type 'string

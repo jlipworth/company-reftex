@@ -41,6 +41,16 @@
   (company-reftex-test--with-latex-buffer "See \\cite{smith20} and prose"
     (should-not (company-reftex-citations 'prefix))))
 
+(ert-deftest company-reftex-prefix-citations-skips-leading-whitespace ()
+  (company-reftex-test--with-latex-buffer "\\cite{alpha, be"
+    (should (equal (company-reftex-citations 'prefix) "be")))
+  (company-reftex-test--with-latex-buffer "\\citep[see]{alpha,\n  be"
+    (should (equal (company-reftex-citations 'prefix) "be")))
+  (company-reftex-test--with-latex-buffer "\\cite{ van D"
+    (should (equal (company-reftex-citations 'prefix) "van D")))
+  (company-reftex-test--with-latex-buffer "\\cite{\t"
+    (should (equal (company-reftex-citations 'prefix) ""))))
+
 (ert-deftest company-reftex-prefix-multiline-citation ()
   (company-reftex-test--with-latex-buffer
       "See \\cite[see e.g.\n  page 42]{smith20"
